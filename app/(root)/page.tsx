@@ -1,3 +1,4 @@
+import { auth } from "@/auth";
 import SearchForm from "@/components/SearchForm";
 import StartupCard, { StartupCardType } from "@/components/StartupCard";
 import { sanityFetch, SanityLive } from "@/sanity/lib/live";
@@ -6,6 +7,9 @@ import { STARTUPS_QUERY } from "@/sanity/lib/queries";
 export default async function Home({ searchParams }: { searchParams: Promise<{ query?: string }>}) {
   const query = (await searchParams).query;
   const params = { search: query || null };
+
+  const session = await auth();
+  console.log('session id: ',session?.id)
 
   const { data: posts } = (await sanityFetch({ query: STARTUPS_QUERY, params }))
 
