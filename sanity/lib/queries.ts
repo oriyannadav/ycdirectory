@@ -9,7 +9,7 @@ export const STARTUPS_QUERY = defineQuery(`
         author -> {
             _id, name, image, bio
         },
-        biews,
+        views,
         description,
         category,
         image,
@@ -25,7 +25,7 @@ export const STARTUP_BY_ID_QUERY = defineQuery(`
         author -> {
             _id, name, username, image, bio
         },
-        biews,
+        views,
         description,
         category,
         image,
