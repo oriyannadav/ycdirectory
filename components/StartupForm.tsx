@@ -15,7 +15,7 @@ import { createPitch } from "@/lib/actions";
 const StartupForm = () => {
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [pitch, setPitch] = useState('');
-    const router = useRouter()
+    const router = useRouter();
     
     const hadleFormSubmit = async (prevState: any, formData: FormData) => {
         try {
